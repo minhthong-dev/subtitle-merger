@@ -194,3 +194,88 @@
     }
   }
 }
+
+/* =============================================================================
+   Google Translate Widget Overrides & Isolation
+   ============================================================================= */
+
+/* Ẩn triệt để tất cả các banner frame và iframe skiptranslate ở body */
+body > .skiptranslate,
+.goog-te-banner-frame,
+iframe.goog-te-banner-frame,
+.goog-te-banner-frame.skiptranslate,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-ZVi9od-aZ2wEe-OVi9nf,
+.goog-te-banner {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  width: 0 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  position: absolute !important;
+  top: -9999px !important;
+  left: -9999px !important;
+}
+
+/* Đảm bảo widget select không bị ẩn bởi rule body > .skiptranslate */
+#google_translate_element,
+#google_translate_element * {
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+#google_translate_element {
+  display: inline-block !important;
+}
+
+/* Khóa chặt body không bị Google đẩy xuống 40px */
+html, body {
+  top: 0px !important;
+  position: static !important;
+  transform: none !important;
+  min-height: 100% !important;
+}
+
+/* Ẩn tooltip gốc khi hover vào từ đã dịch */
+.goog-tooltip,
+.goog-tooltip:hover,
+#goog-gt-tt,
+.goog-te-balloon-frame {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+
+/* Ẩn viền xanh/nền xanh khi hover từ đã dịch */
+.goog-text-highlight {
+  background-color: transparent !important;
+  box-shadow: none !important;
+}
+
+/* Tùy chỉnh select box của Google Translate */
+#google_translate_element .goog-te-gadget {
+  font-family: inherit !important;
+  font-size: 0.875rem !important;
+  color: transparent !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+#google_translate_element .goog-te-gadget .goog-te-combo {
+  margin: 0 !important;
+  padding: 0.5rem 1rem !important;
+  border-radius: 0.5rem !important;
+  border: 1px solid var(--border) !important;
+  background-color: var(--card) !important;
+  color: var(--foreground) !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  outline: none !important;
+}
+
+#google_translate_element .goog-te-gadget > span,
+#google_translate_element .goog-te-gadget img {
+  display: none !important;
+}

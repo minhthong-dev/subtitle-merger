@@ -15,8 +15,10 @@ import {
   Download,
   RefreshCw,
   Timer,
-  Info
+  Info,
+  Globe2
 } from 'lucide-react';
+import { Link } from 'wouter';
 import { toast } from 'sonner';
 
 export default function Home() {
@@ -150,7 +152,7 @@ export default function Home() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f9f8f6] text-[#2d3e50] p-6 lg:p-12 font-['Lato']">
+    <div className="min-h-screen bg-[#f9f8f6] text-[#2d3e50] p-6 lg:p-12 font-['Lato'] notranslate" translate="no">
       {/* Header */}
       <header className="max-w-7xl mx-auto mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div>
@@ -165,11 +167,23 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="flex gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <Link href="/translate">
+            <Button
+              variant="outline"
+              className="border-[#1a3a52] text-[#1a3a52] hover:bg-[#1a3a52]/10 gap-2 px-5 font-medium shadow-sm"
+            >
+              <Globe2 className="h-4 w-4 text-[#d4a574]" />
+              Subtitle Translator
+              <span className="bg-[#d4a574]/20 text-[#8c7355] text-[10px] px-1.5 py-0.5 rounded font-bold uppercase tracking-wider">
+                Fast
+              </span>
+            </Button>
+          </Link>
           <Button
             onClick={handleMerge}
             disabled={!file1 || !file2 || isLoading}
-            className="bg-[#1a3a52] hover:bg-[#1a3a52]/90 text-white gap-2 px-6"
+            className="bg-[#1a3a52] hover:bg-[#1a3a52]/90 text-white gap-2 px-6 shadow-sm"
           >
             <RefreshCw className={`h-4 w-4 ${isLoading ? 'animate-spin' : ''}`} />
             Merge Subtitles
