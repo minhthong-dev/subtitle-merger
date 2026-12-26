@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="winScreen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0A246A"/>
+      <stop offset="100%" stop-color="#3A6EA5"/>
+    </linearGradient>
+    <linearGradient id="barTop" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0A246A"/>
+      <stop offset="100%" stop-color="#A6CAF0"/>
+    </linearGradient>
+  </defs>
+
+  <rect x="2" y="2" width="58" height="58" fill="#D4D0C8"/>
+  <path d="M2 60V2h58v2H4v56z" fill="#FFFFFF"/>
+  <path d="M2 60h58V2h-2v56H2z" fill="#404040"/>
+  <path d="M4 58h54V4h-2v52H4z" fill="#808080"/>
+
+  <rect x="6" y="6" width="50" height="9" fill="url(#barTop)"/>
+  <rect x="8" y="8" width="5" height="5" fill="#FFFF00"/>
+  <rect x="15" y="9" width="16" height="3" fill="#FFFFFF"/>
+  <rect x="49" y="8" width="5" height="5" fill="#D4D0C8"/>
+  <rect x="50" y="9" width="3" height="3" fill="#404040"/>
+
+  <rect x="6" y="17" width="50" height="37" fill="#808080"/>
+  <rect x="8" y="19" width="48" height="35" fill="#FFFFFF"/>
+  <rect x="8" y="19" width="46" height="33" fill="url(#winScreen)"/>
+
+  <rect x="11" y="22" width="6" height="3" fill="#A6CAF0"/>
+  <rect x="20" y="22" width="6" height="3" fill="#A6CAF0"/>
+  <rect x="29" y="22" width="6" height="3" fill="#A6CAF0"/>
+  <rect x="38" y="22" width="6" height="3" fill="#A6CAF0"/>
+  <rect x="47" y="22" width="4" height="3" fill="#A6CAF0"/>
+
+  <rect x="13" y="31" width="36" height="6" fill="#000000" opacity="0.45"/>
+  <rect x="12" y="30" width="36" height="6" fill="#FFFFFF"/>
+
+  <rect x="17" y="40" width="25" height="6" fill="#000000" opacity="0.45"/>
+  <rect x="16" y="39" width="25" height="6" fill="#FFFF00"/>
+
+  <rect x="46" y="46" width="16" height="16" fill="#008080"/>
+  <path d="M46 62V46h16v1H47v15z" fill="#66CCCC"/>
+  <path d="M46 62h16V46h-1v15H46z" fill="#003333"/>
+  <rect x="49" y="53" width="10" height="2" fill="#FFFFFF"/>
+  <rect x="53" y="49" width="2" height="10" fill="#FFFFFF"/>
+</svg>

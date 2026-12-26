@@ -15,7 +15,7 @@ export default function StudioHeader({
     <div className="notranslate" translate="no">
       <div className="w2k-titlebar">
         <div className="flex items-center gap-1.5 min-w-0">
-          <img src="/logo.png" alt="" className="w-4 h-4 bg-white p-[1px]" />
+          <img src="/logo.svg" alt="SubStudio 2000" className="w-4 h-4 shrink-0" />
           <span className="truncate">
             SubStudio 2000 - {activeTab === 'merger' ? 'Bilingual Subtitle Merger' : 'Subtitle Translator'}
           </span>
