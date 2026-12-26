@@ -1,11 +1,4 @@
-/**
- * SubtitleEntryStyler Component
- * Allows customization of individual subtitle entry appearance
- */
-
 import { SubtitleEntry } from '@/hooks/useSubtitleParser';
-import { Slider } from '@/components/ui/slider';
-import { X, ChevronDown } from 'lucide-react';
 import { useState } from 'react';
 
 interface SubtitleEntryStylerProps {
@@ -14,16 +7,30 @@ interface SubtitleEntryStylerProps {
   onClose: () => void;
   primaryDefaultSize?: number;
   secondaryDefaultSize?: number;
+  primaryDefaultColor?: string;
+  secondaryDefaultColor?: string;
 }
 
-const fontFamilies = [
-  { value: 'sans-serif', label: 'Sans Serif' },
-  { value: 'serif', label: 'Serif' },
-  { value: 'monospace', label: 'Monospace' },
-  { value: 'Georgia', label: 'Georgia' },
-  { value: 'Courier New', label: 'Courier New' },
-  { value: 'Arial', label: 'Arial' },
-  { value: 'Times New Roman', label: 'Times New Roman' },
+const FONT_FAMILIES = [
+  'sans-serif',
+  'serif',
+  'monospace',
+  'Tahoma',
+  'Arial',
+  'Georgia',
+  'Courier New',
+  'Times New Roman',
+];
+
+const COLOR_PRESETS = [
+  '#ffffff',
+  '#ffff00',
+  '#00ffff',
+  '#00ff00',
+  '#ff8000',
+  '#ff0000',
+  '#ff00ff',
+  '#c0c0c0',
 ];
 
 export default function SubtitleEntryStyler({
@@ -32,182 +39,161 @@ export default function SubtitleEntryStyler({
   onClose,
   primaryDefaultSize = 24,
   secondaryDefaultSize = 18,
+  primaryDefaultColor = '#ffffff',
+  secondaryDefaultColor = '#ffff00',
 }: SubtitleEntryStylerProps) {
-  const [selectedEntryIndex, setSelectedEntryIndex] = useState<number>(0);
-  const [expandedEntries, setExpandedEntries] = useState<Set<number>>(new Set());
+  const [selectedIndex, setSelectedIndex] = useState<number>(0);
 
-  const selectedEntry = entries[selectedEntryIndex];
-  const customStyle = selectedEntry?.customStyle || {};
-  const defaultSize = selectedEntry?.language === 'primary' ? primaryDefaultSize : secondaryDefaultSize;
-
-  const toggleExpanded = (index: number) => {
-    const newExpanded = new Set(expandedEntries);
-    if (newExpanded.has(index)) {
-      newExpanded.delete(index);
-    } else {
-      newExpanded.add(index);
-    }
-    setExpandedEntries(newExpanded);
-  };
-
-  const handleFontSizeChange = (value: number[]) => {
-    onEntryStyleChange(selectedEntryIndex, {
-      ...customStyle,
-      fontSize: value[0],
-    });
-  };
-
-  const handleFontFamilyChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
-    onEntryStyleChange(selectedEntryIndex, {
-      ...customStyle,
-      fontFamily: e.target.value,
-    });
-  };
-
-  const handleTextColorChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    onEntryStyleChange(selectedEntryIndex, {
-      ...customStyle,
-      textColor: e.target.value,
-    });
-  };
-
-  const handleResetEntry = () => {
-    onEntryStyleChange(selectedEntryIndex, {});
-  };
+  const entry = entries[selectedIndex];
+  const style = entry?.customStyle || {};
+  const isPrimary = entry?.language === 'primary';
+  const defaultSize = isPrimary ? primaryDefaultSize : secondaryDefaultSize;
+  const defaultColor = isPrimary ? primaryDefaultColor : secondaryDefaultColor;
 
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-      <div className="bg-card rounded-lg border border-border w-full max-w-2xl max-h-[80vh] overflow-hidden flex flex-col shadow-2xl">
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-border p-4 bg-muted/30">
-          <h3 className="font-semibold text-foreground">Customize Individual Subtitles</h3>
-          <button
-            onClick={onClose}
-            className="p-1 hover:bg-muted rounded transition-colors"
-          >
-            <X className="h-5 w-5" />
+    <div className="fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-4">
+      <div className="w2k-window w-full max-w-2xl">
+        <div className="w2k-titlebar">
+          <span>Line Style Properties</span>
+          <button type="button" onClick={onClose} className="w2k-win-btn">
+            X
           </button>
         </div>
 
-        <div className="flex flex-1 overflow-hidden">
-          {/* Entry List */}
-          <div className="w-40 border-r border-border overflow-y-auto bg-muted/20">
-            {entries.map((entry, idx) => (
-              <button
-                key={idx}
-                onClick={() => setSelectedEntryIndex(idx)}
-                className={`w-full text-left px-3 py-2 text-sm border-b border-border/50 hover:bg-muted transition-colors ${
-                  selectedEntryIndex === idx ? 'bg-accent/20 border-l-2 border-l-accent' : ''
-                }`}
-              >
-                <div className="font-medium text-xs text-accent">#{entry.index}</div>
-                <div className="text-[10px] uppercase font-bold text-muted-foreground/50">{entry.language}</div>
-                <div className="text-xs text-muted-foreground truncate mt-1">
-                  {entry.text.split('\n')[0]}
-                </div>
-              </button>
-            ))}
+        <div className="flex h-[390px] p-2 gap-2">
+          <div className="w2k-sunken w-52 overflow-y-auto shrink-0">
+            <table className="w2k-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Line</th>
+                </tr>
+              </thead>
+              <tbody>
+                {entries.map((item, idx) => (
+                  <tr
+                    key={idx}
+                    onClick={() => setSelectedIndex(idx)}
+                    className={`cursor-pointer ${selectedIndex === idx ? 'w2k-row-active' : ''}`}
+                  >
+                    <td className="font-mono whitespace-nowrap">
+                      {item.index} {item.language === 'primary' ? 'P' : 'S'}
+                    </td>
+                    <td className="truncate max-w-[120px]">{item.text.split('\n')[0]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
 
-          {/* Style Controls */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-6">
-            {selectedEntry && (
+          <div className="flex-1 flex flex-col gap-2 min-w-0">
+            {entry && (
               <>
-                {/* Preview */}
-                <div className="bg-black rounded-lg p-6 text-center border border-white/10">
-                  <p
-                    className="text-white"
-                    style={{
-                      fontSize: `${customStyle.fontSize || defaultSize}px`,
-                      fontFamily: customStyle.fontFamily || 'sans-serif',
-                      color: customStyle.textColor || (selectedEntry.language === 'primary' ? '#ffffff' : '#cccccc'),
-                      lineHeight: customStyle.lineHeight || 1.5,
-                      fontWeight: selectedEntry.language === 'primary' ? '700' : '400',
-                    }}
-                  >
-                    {selectedEntry.text}
-                  </p>
-                </div>
-
-                {/* Font Size */}
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <label className="text-sm font-medium">Font Size</label>
-                    <span className="text-xs font-semibold px-2 py-1 bg-accent/10 rounded text-accent">
-                      {customStyle.fontSize || defaultSize} px
+                <fieldset className="w2k-group">
+                  <legend>Preview (#{entry.index} - {entry.language})</legend>
+                  <div className="w2k-sunken bg-black p-4 text-center min-h-[76px] flex items-center justify-center">
+                    <span
+                      className="whitespace-pre-wrap"
+                      style={{
+                        fontSize: `${style.fontSize || defaultSize}px`,
+                        fontFamily: style.fontFamily || 'sans-serif',
+                        color: style.textColor || defaultColor,
+                        lineHeight: style.lineHeight || 1.35,
+                        fontWeight: isPrimary ? 700 : 400,
+                      }}
+                    >
+                      {entry.text}
                     </span>
                   </div>
-                  <Slider
-                    value={[customStyle.fontSize || defaultSize]}
-                    onValueChange={handleFontSizeChange}
-                    min={12}
-                    max={64}
-                    step={1}
-                    className="w-full"
-                  />
-                </div>
+                </fieldset>
 
-                {/* Font Family */}
-                <div className="space-y-2">
-                  <label className="text-sm font-medium">Font Family</label>
-                  <select
-                    value={customStyle.fontFamily || 'sans-serif'}
-                    onChange={handleFontFamilyChange}
-                    className="w-full rounded-md border border-border bg-background px-3 py-2 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
-                  >
-                    {fontFamilies.map((font) => (
-                      <option key={font.value} value={font.value}>
-                        {font.label}
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {/* Text Color */}
-                <div className="space-y-3">
-                  <label className="text-sm font-medium">Text Color</label>
-                  
-                  {/* Color Presets */}
-                  <div className="flex flex-wrap gap-2 mb-2">
-                    {['#ffffff', '#ffff00', '#00ffff', '#00ff00', '#ff00ff', '#ff8800', '#ff0000', '#d4d4d4'].map((color) => (
-                      <button
-                        key={color}
-                        onClick={() => onEntryStyleChange(selectedEntryIndex, { ...customStyle, textColor: color })}
-                        className={`w-6 h-6 rounded-full border border-border shadow-sm transition-transform hover:scale-110 ${
-                          customStyle.textColor === color ? 'ring-2 ring-accent ring-offset-1 ring-offset-background' : ''
-                        }`}
-                        style={{ backgroundColor: color }}
-                        title={color}
-                      />
-                    ))}
+                <fieldset className="w2k-group space-y-2.5 flex-1">
+                  <legend>Attributes</legend>
+                  <div className="flex items-center gap-3 text-[11px]">
+                    <label className="w-20 font-bold">Font Size:</label>
+                    <input
+                      type="range"
+                      min={12}
+                      max={64}
+                      step={1}
+                      value={style.fontSize || defaultSize}
+                      onChange={(e) =>
+                        onEntryStyleChange(selectedIndex, {
+                          ...style,
+                          fontSize: Number(e.target.value),
+                        })
+                      }
+                      className="w2k-range flex-1"
+                    />
+                    <span className="font-mono w-10 text-right">{style.fontSize || defaultSize}px</span>
                   </div>
 
-                  <div className="flex gap-2">
-                    <div className="relative h-10 w-12 overflow-hidden rounded-md border border-border">
+                  <div className="flex items-center gap-3 text-[11px]">
+                    <label className="w-20 font-bold">Font:</label>
+                    <select
+                      value={style.fontFamily || 'sans-serif'}
+                      onChange={(e) =>
+                        onEntryStyleChange(selectedIndex, { ...style, fontFamily: e.target.value })
+                      }
+                      className="w2k-select flex-1"
+                    >
+                      {FONT_FAMILIES.map((f) => (
+                        <option key={f} value={f}>{f}</option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="flex items-center gap-3 text-[11px]">
+                    <label className="w-20 font-bold">Color:</label>
+                    <div className="flex items-center gap-1.5 flex-wrap flex-1">
                       <input
                         type="color"
-                        value={customStyle.textColor || (selectedEntry.language === 'primary' ? '#ffffff' : '#d4d4d4')}
-                        onChange={handleTextColorChange}
-                        className="absolute -inset-2 h-14 w-16 cursor-pointer"
+                        value={style.textColor || defaultColor}
+                        onChange={(e) =>
+                          onEntryStyleChange(selectedIndex, { ...style, textColor: e.target.value })
+                        }
+                        className="w-7 h-5 border border-[#808080] bg-white p-0 cursor-pointer"
                       />
+                      <input
+                        type="text"
+                        value={style.textColor || defaultColor}
+                        onChange={(e) =>
+                          onEntryStyleChange(selectedIndex, { ...style, textColor: e.target.value })
+                        }
+                        className="w2k-input w-20 font-mono"
+                      />
+                      {COLOR_PRESETS.map((c) => (
+                        <button
+                          key={c}
+                          type="button"
+                          onClick={() =>
+                            onEntryStyleChange(selectedIndex, { ...style, textColor: c })
+                          }
+                          className="w-4 h-4 border border-[#404040]"
+                          style={{ backgroundColor: c }}
+                          title={c}
+                        />
+                      ))}
                     </div>
-                    <input
-                      type="text"
-                      value={customStyle.textColor || (selectedEntry.language === 'primary' ? '#ffffff' : '#d4d4d4')}
-                      onChange={handleTextColorChange}
-                      placeholder="#FFFFFF"
-                      className="flex-1 rounded-md border border-border bg-background px-3 py-2 text-sm font-mono text-foreground focus:outline-none focus:ring-2 focus:ring-accent"
-                    />
                   </div>
-                </div>
+                </fieldset>
 
-                {/* Reset Button */}
-                <button
-                  onClick={handleResetEntry}
-                  className="w-full rounded-md border border-border bg-muted/50 px-3 py-2 text-sm font-medium text-foreground hover:bg-muted transition-colors"
-                >
-                  Reset to Default
-                </button>
+                <div className="flex items-center justify-between pt-1">
+                  <button
+                    type="button"
+                    onClick={() => onEntryStyleChange(selectedIndex, {})}
+                    className="w2k-btn"
+                  >
+                    Reset Line
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onClose}
+                    className="w2k-btn w2k-btn-default px-5"
+                  >
+                    OK
+                  </button>
+                </div>
               </>
             )}
           </div>

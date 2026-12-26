@@ -1,13 +1,11 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-@custom-variant dark (&:is(.dark *));
-
 @theme inline {
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: calc(var(--radius) - 2px);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) + 4px);
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -27,179 +25,412 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
 }
 
 :root {
-  /* Professional & Sophisticated Color Palette */
-  --primary: oklch(0.28 0.12 255);       /* Deep Navy Blue #1a3a52 */
-  --primary-foreground: oklch(0.95 0.01 65); /* Off-white text */
-  --accent: oklch(0.65 0.15 70);         /* Warm Gold/Amber #d4a574 */
-  --accent-foreground: oklch(0.2 0.05 255); /* Dark text on gold */
-  --sidebar-primary: oklch(0.28 0.12 255);
-  --sidebar-primary-foreground: oklch(0.95 0.01 65);
-  --chart-1: oklch(0.65 0.15 70);
-  --chart-2: oklch(0.28 0.12 255);
-  --chart-3: oklch(0.5 0.1 255);
-  --chart-4: oklch(0.6 0.12 70);
-  --chart-5: oklch(0.45 0.08 255);
-  --radius: 0.5rem;
-  --background: oklch(0.98 0.002 65);   /* Off-white #f9f8f6 */
-  --foreground: oklch(0.22 0.04 255);   /* Dark Slate #2d3e50 */
-  --card: oklch(1 0 0);                  /* Pure white */
-  --card-foreground: oklch(0.22 0.04 255);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.22 0.04 255);
-  --secondary: oklch(0.92 0.01 255);
-  --secondary-foreground: oklch(0.22 0.04 255);
-  --muted: oklch(0.88 0.01 255);
-  --muted-foreground: oklch(0.5 0.05 255);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.92 0.01 65);        /* Light gray border */
-  --input: oklch(0.95 0.01 65);
-  --ring: oklch(0.65 0.15 70);          /* Gold accent ring */
-  --sidebar: oklch(0.98 0.002 65);
-  --sidebar-foreground: oklch(0.22 0.04 255);
-  --sidebar-accent: oklch(0.65 0.15 70);
-  --sidebar-accent-foreground: oklch(0.2 0.05 255);
-  --sidebar-border: oklch(0.92 0.01 65);
-  --sidebar-ring: oklch(0.65 0.15 70);
-}
-
-.dark {
-  --primary: var(--color-blue-700);
-  --primary-foreground: var(--color-blue-50);
-  --sidebar-primary: var(--color-blue-500);
-  --sidebar-primary-foreground: var(--color-blue-50);
-  --background: oklch(0.141 0.005 285.823);
-  --foreground: oklch(0.85 0.005 65);
-  --card: oklch(0.21 0.006 285.885);
-  --card-foreground: oklch(0.85 0.005 65);
-  --popover: oklch(0.21 0.006 285.885);
-  --popover-foreground: oklch(0.85 0.005 65);
-  --secondary: oklch(0.24 0.006 286.033);
-  --secondary-foreground: oklch(0.7 0.005 65);
-  --muted: oklch(0.274 0.006 286.033);
-  --muted-foreground: oklch(0.705 0.015 286.067);
-  --accent: oklch(0.274 0.006 286.033);
-  --accent-foreground:  oklch(0.92 0.005 65);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.488 0.243 264.376);
-  --chart-1: var(--color-blue-300);
-  --chart-2: var(--color-blue-500);
-  --chart-3: var(--color-blue-600);
-  --chart-4: var(--color-blue-700);
-  --chart-5: var(--color-blue-800);
-  --sidebar: oklch(0.21 0.006 285.885);
-  --sidebar-foreground: oklch(0.85 0.005 65);
-  --sidebar-accent: oklch(0.274 0.006 286.033);
-  --sidebar-accent-foreground:  oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.488 0.243 264.376);
+  --primary: #0a246a;
+  --primary-foreground: #ffffff;
+  --accent: #008080;
+  --accent-foreground: #ffffff;
+  --radius: 0px;
+  --background: #3a6ea5;
+  --foreground: #000000;
+  --card: #d4d0c8;
+  --card-foreground: #000000;
+  --popover: #d4d0c8;
+  --popover-foreground: #000000;
+  --secondary: #e4e1d9;
+  --secondary-foreground: #000000;
+  --muted: #c0c0c0;
+  --muted-foreground: #404040;
+  --destructive: #800000;
+  --destructive-foreground: #ffffff;
+  --border: #808080;
+  --input: #ffffff;
+  --ring: #0a246a;
 }
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    border-radius: 0px;
   }
   body {
-    @apply bg-background text-foreground;
-    font-family: 'Lato', sans-serif;
+    margin: 0;
+    background-color: #3a6ea5;
+    color: #000000;
+    font-family: Tahoma, Verdana, Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    line-height: 1.35;
   }
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+    font-family: Tahoma, Verdana, Arial, sans-serif;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    margin: 0;
   }
-  h1 {
-    @apply text-4xl md:text-5xl;
-  }
-  h2 {
-    @apply text-3xl md:text-4xl;
-  }
-  h3 {
-    @apply text-2xl md:text-3xl;
-  }
-  code, pre {
-    font-family: 'IBM Plex Mono', monospace;
+  code, pre, .font-mono {
+    font-family: 'Courier New', Courier, monospace;
   }
   button:not(:disabled),
-  [role="button"]:not([aria-disabled="true"]),
-  [type="button"]:not(:disabled),
-  [type="submit"]:not(:disabled),
-  [type="reset"]:not(:disabled),
   a[href],
   select:not(:disabled),
   input[type="checkbox"]:not(:disabled),
   input[type="radio"]:not(:disabled) {
-    @apply cursor-pointer;
+    cursor: pointer;
   }
 }
 
 @layer components {
-  /**
-   * Custom container utility that centers content and adds responsive padding.
-   *
-   * This overrides Tailwind's default container behavior to:
-   * - Auto-center content (mx-auto)
-   * - Add responsive horizontal padding
-   * - Set max-width for large screens
-   *
-   * Usage: <div className="container">...</div>
-   *
-   * For custom widths, use max-w-* utilities directly:
-   * <div className="max-w-6xl mx-auto px-4">...</div>
-   */
-  .container {
+  .w2k-desktop {
+    min-height: 100vh;
+    background-color: #3a6ea5;
+    padding: 10px;
+    box-sizing: border-box;
+  }
+
+  .w2k-window {
+    max-width: 1380px;
+    margin: 0 auto;
+    background-color: #d4d0c8;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #404040;
+    border-bottom: 2px solid #404040;
+    box-shadow: inset -1px -1px 0 #808080, 2px 2px 0 rgba(0, 0, 0, 0.35);
+    padding: 2px;
+  }
+
+  .w2k-titlebar {
+    background: linear-gradient(90deg, #0a246a 0%, #3a6ea5 65%, #a6caf0 100%);
+    color: #ffffff;
+    padding: 3px 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 700;
+    user-select: none;
+  }
+
+  .w2k-menubar {
+    background-color: #d4d0c8;
+    border-bottom: 1px solid #808080;
+    box-shadow: inset 0 -1px 0 #ffffff;
+    padding: 3px 6px 0 6px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .w2k-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 12px;
+    font-size: 11px;
+    font-weight: 400;
+    color: #000000;
+    background-color: #c8c4bc;
+    border-top: 1px solid #ffffff;
+    border-left: 1px solid #ffffff;
+    border-right: 1px solid #404040;
+    border-bottom: none;
+    margin-bottom: 0;
+    position: relative;
+    text-decoration: none;
+  }
+
+  .w2k-tab:hover {
+    background-color: #dcd8d0;
+  }
+
+  .w2k-tab-active {
+    background-color: #d4d0c8;
+    font-weight: 700;
+    padding-top: 5px;
+    padding-bottom: 4px;
+    margin-bottom: -1px;
+    border-right: 1px solid #404040;
+    z-index: 2;
+  }
+
+  .w2k-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    background-color: #d4d0c8;
+    color: #000000;
+    font-family: Tahoma, Verdana, Arial, sans-serif;
+    font-size: 11px;
+    padding: 3px 10px;
+    min-height: 23px;
+    border-top: 1px solid #ffffff;
+    border-left: 1px solid #ffffff;
+    border-right: 1px solid #404040;
+    border-bottom: 1px solid #404040;
+    box-shadow: inset -1px -1px 0 #808080;
+    white-space: nowrap;
+  }
+
+  .w2k-btn:hover:not(:disabled) {
+    background-color: #dfdcd5;
+  }
+
+  .w2k-btn:active:not(:disabled) {
+    border-top: 1px solid #404040;
+    border-left: 1px solid #404040;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    box-shadow: inset 1px 1px 0 #808080;
+    padding: 4px 9px 2px 11px;
+  }
+
+  .w2k-btn:disabled {
+    color: #808080;
+    text-shadow: 1px 1px 0 #ffffff;
+    cursor: not-allowed;
+  }
+
+  .w2k-btn-default {
+    outline: 1px solid #000000;
+    outline-offset: 0;
+    font-weight: 700;
+  }
+
+  .w2k-btn-navy {
+    background-color: #0a246a;
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .w2k-btn-navy:hover:not(:disabled) {
+    background-color: #163b8f;
+  }
+
+  .w2k-btn-teal {
+    background-color: #008080;
+    color: #ffffff;
+    font-weight: 700;
+  }
+
+  .w2k-btn-teal:hover:not(:disabled) {
+    background-color: #006666;
+  }
+
+  .w2k-group {
+    border: 1px solid #808080;
+    box-shadow: inset 1px 1px 0 #ffffff, 1px 1px 0 #ffffff;
+    padding: 8px 10px;
+    margin: 0;
+    background-color: #d4d0c8;
+  }
+
+  .w2k-group > legend {
+    font-size: 11px;
+    font-weight: 700;
+    color: #000000;
+    padding: 0 5px;
+  }
+
+  .w2k-sunken {
+    background-color: #ffffff;
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    box-shadow: inset 1px 1px 0 #404040, inset -1px -1px 0 #d4d0c8;
+  }
+
+  .w2k-input {
+    background-color: #ffffff;
+    color: #000000;
+    font-family: Tahoma, Verdana, Arial, sans-serif;
+    font-size: 11px;
+    padding: 2px 5px;
+    min-height: 22px;
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    box-shadow: inset 1px 1px 0 #404040;
+    outline: none;
+  }
+
+  .w2k-input:focus {
+    outline: 1px dotted #000000;
+    outline-offset: -2px;
+  }
+
+  .w2k-select {
+    background-color: #ffffff;
+    color: #000000;
+    font-family: Tahoma, Verdana, Arial, sans-serif;
+    font-size: 11px;
+    padding: 2px 4px;
+    height: 22px;
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    box-shadow: inset 1px 1px 0 #404040;
+    outline: none;
+  }
+
+  .w2k-table {
     width: 100%;
-    margin-left: auto;
-    margin-right: auto;
-    padding-left: 1rem; /* 16px - mobile padding */
-    padding-right: 1rem;
+    border-collapse: collapse;
+    font-size: 11px;
+    background-color: #ffffff;
   }
 
-  .flex {
-    min-height: 0;
-    min-width: 0;
+  .w2k-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    text-align: left;
+    font-weight: 700;
+    color: #000000;
+    background-color: #d4d0c8;
+    padding: 3px 6px;
+    border-top: 1px solid #ffffff;
+    border-left: 1px solid #ffffff;
+    border-right: 1px solid #808080;
+    border-bottom: 1px solid #808080;
+    white-space: nowrap;
   }
 
-  @media (min-width: 640px) {
-    .container {
-      padding-left: 1.5rem; /* 24px - tablet padding */
-      padding-right: 1.5rem;
-    }
+  .w2k-table td {
+    padding: 3px 6px;
+    border-right: 1px solid #e0e0e0;
+    border-bottom: 1px solid #e0e0e0;
+    vertical-align: top;
   }
 
-  @media (min-width: 1024px) {
-    .container {
-      padding-left: 2rem; /* 32px - desktop padding */
-      padding-right: 2rem;
-      max-width: 1280px; /* Standard content width */
-    }
+  .w2k-table tr:nth-child(even) td {
+    background-color: #f7f7f7;
+  }
+
+  .w2k-table tr:hover td {
+    background-color: #e8eef7;
+  }
+
+  .w2k-table tr.w2k-row-active td {
+    background-color: #0a246a !important;
+    color: #ffffff !important;
+  }
+
+  .w2k-progress-track {
+    height: 16px;
+    padding: 2px;
+    background-color: #ffffff;
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    box-shadow: inset 1px 1px 0 #404040;
+  }
+
+  .w2k-progress-fill {
+    height: 100%;
+    background-image: repeating-linear-gradient(
+      90deg,
+      #0a246a 0px,
+      #0a246a 8px,
+      transparent 8px,
+      transparent 10px
+    );
+  }
+
+  .w2k-statusbar {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 4px 2px 4px;
+    background-color: #d4d0c8;
+    font-size: 11px;
+    color: #000000;
+  }
+
+  .w2k-status-pane {
+    padding: 1px 6px;
+    border-top: 1px solid #808080;
+    border-left: 1px solid #808080;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+    background-color: #d4d0c8;
+    white-space: nowrap;
+  }
+
+  .w2k-range {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 18px;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .w2k-range::-webkit-slider-runnable-track {
+    height: 4px;
+    background: #808080;
+    border-top: 1px solid #404040;
+    border-left: 1px solid #404040;
+    border-right: 1px solid #ffffff;
+    border-bottom: 1px solid #ffffff;
+  }
+
+  .w2k-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 11px;
+    height: 18px;
+    margin-top: -8px;
+    background: #d4d0c8;
+    border-top: 1px solid #ffffff;
+    border-left: 1px solid #ffffff;
+    border-right: 1px solid #404040;
+    border-bottom: 1px solid #404040;
+    box-shadow: inset -1px -1px 0 #808080;
+  }
+
+  .w2k-range::-moz-range-track {
+    height: 4px;
+    background: #808080;
+    border: 1px solid #404040;
+  }
+
+  .w2k-range::-moz-range-thumb {
+    width: 10px;
+    height: 16px;
+    background: #d4d0c8;
+    border-top: 1px solid #ffffff;
+    border-left: 1px solid #ffffff;
+    border-right: 1px solid #404040;
+    border-bottom: 1px solid #404040;
+    border-radius: 0;
+  }
+
+  .w2k-win-btn {
+    width: 16px;
+    height: 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #d4d0c8;
+    color: #000000;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1;
+    border-top: 1px solid #ffffff;
+    border-left: 1px solid #ffffff;
+    border-right: 1px solid #404040;
+    border-bottom: 1px solid #404040;
   }
 }
 
-/* =============================================================================
-   Google Translate Widget Overrides & Isolation
-   ============================================================================= */
-
-/* Ẩn triệt để tất cả các banner frame và iframe skiptranslate ở body */
+/* Google Translate Overrides */
 body > .skiptranslate,
 .goog-te-banner-frame,
 iframe.goog-te-banner-frame,
@@ -218,7 +449,6 @@ iframe.goog-te-banner-frame,
   left: -9999px !important;
 }
 
-/* Đảm bảo widget select không bị ẩn bởi rule body > .skiptranslate */
 #google_translate_element,
 #google_translate_element * {
   visibility: visible !important;
@@ -230,7 +460,6 @@ iframe.goog-te-banner-frame,
   display: inline-block !important;
 }
 
-/* Khóa chặt body không bị Google đẩy xuống 40px */
 html, body {
   top: 0px !important;
   position: static !important;
@@ -238,7 +467,6 @@ html, body {
   min-height: 100% !important;
 }
 
-/* Ẩn tooltip gốc khi hover vào từ đã dịch */
 .goog-tooltip,
 .goog-tooltip:hover,
 #goog-gt-tt,
@@ -248,31 +476,9 @@ html, body {
   opacity: 0 !important;
 }
 
-/* Ẩn viền xanh/nền xanh khi hover từ đã dịch */
 .goog-text-highlight {
   background-color: transparent !important;
   box-shadow: none !important;
-}
-
-/* Tùy chỉnh select box của Google Translate */
-#google_translate_element .goog-te-gadget {
-  font-family: inherit !important;
-  font-size: 0.875rem !important;
-  color: transparent !important;
-  display: flex !important;
-  align-items: center !important;
-}
-
-#google_translate_element .goog-te-gadget .goog-te-combo {
-  margin: 0 !important;
-  padding: 0.5rem 1rem !important;
-  border-radius: 0.5rem !important;
-  border: 1px solid var(--border) !important;
-  background-color: var(--card) !important;
-  color: var(--foreground) !important;
-  font-weight: 500 !important;
-  cursor: pointer !important;
-  outline: none !important;
 }
 
 #google_translate_element .goog-te-gadget > span,

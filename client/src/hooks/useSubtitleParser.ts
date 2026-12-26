@@ -58,24 +58,34 @@ function msToTime(ms: number): string {
 /**
  * Parse SRT format subtitle file
  */
+function normalizeLineEndings(content: string): string {
+  return content.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+}
+
 function parseSRT(content: string): SubtitleEntry[] {
   const entries: SubtitleEntry[] = [];
-  const blocks = content.split(/\n\s*\n/).filter(block => block.trim());
+  const blocks = normalizeLineEndings(content).split(/\n\s*\n/).filter(block => block.trim());
   
   blocks.forEach((block) => {
     const lines = block.trim().split('\n');
-    if (lines.length < 3) return;
-    
-    const indexLine = lines[0].trim();
-    const timeLine = lines[1].trim();
-    const textLines = lines.slice(2);
-    
-    const timeMatch = timeLine.match(/(\d{2}:\d{2}:\d{2},\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2},\d{3})/);
-    if (!timeMatch) return;
-    
-    const startTime = timeMatch[1];
-    const endTime = timeMatch[2];
-    const text = textLines.join('\n');
+    let timeLineIndex = -1;
+    let timeMatch: RegExpMatchArray | null = null;
+
+    for (let j = 0; j < lines.length; j++) {
+      const match = lines[j].trim().match(/(\d{1,2}:\d{2}:\d{2}[.,]\d{3})\s*-->\s*(\d{1,2}:\d{2}:\d{2}[.,]\d{3})/);
+      if (match) {
+        timeLineIndex = j;
+        timeMatch = match;
+        break;
+      }
+    }
+
+    if (timeLineIndex === -1 || !timeMatch) return;
+
+    const startTime = timeMatch[1].replace('.', ',').replace(/^(\d):/, '0$1:');
+    const endTime = timeMatch[2].replace('.', ',').replace(/^(\d):/, '0$1:');
+    const text = lines.slice(timeLineIndex + 1).join('\n').trim();
+    if (!text) return;
     
     entries.push({
       index: entries.length + 1,
@@ -95,10 +105,9 @@ function parseSRT(content: string): SubtitleEntry[] {
  */
 function parseVTT(content: string): SubtitleEntry[] {
   const entries: SubtitleEntry[] = [];
-  const lines = content.split('\n');
+  const lines = normalizeLineEndings(content).split('\n');
   
   let i = 0;
-  // Skip WEBVTT header
   while (i < lines.length && !lines[i].includes('-->')) {
     i++;
   }
@@ -107,11 +116,10 @@ function parseVTT(content: string): SubtitleEntry[] {
     const line = lines[i].trim();
     
     if (line.includes('-->')) {
-      const timeMatch = line.match(/(\d{2}:\d{2}:\d{2}\.\d{3})\s*-->\s*(\d{2}:\d{2}:\d{2}\.\d{3})/);
+      const timeMatch = line.match(/(\d{1,2}:\d{2}:\d{2}\.\d{3})\s*-->\s*(\d{1,2}:\d{2}:\d{2}\.\d{3})/);
       if (timeMatch) {
-        // Convert VTT time to SRT time format
-        const startTime = timeMatch[1].replace('.', ',');
-        const endTime = timeMatch[2].replace('.', ',');
+        const startTime = timeMatch[1].replace('.', ',').replace(/^(\d):/, '0$1:');
+        const endTime = timeMatch[2].replace('.', ',').replace(/^(\d):/, '0$1:');
         
         const textLines: string[] = [];
         i++;
@@ -126,7 +134,7 @@ function parseVTT(content: string): SubtitleEntry[] {
             index: entries.length + 1,
             startTime,
             endTime,
-            text: textLines.join('\n'),
+            text: textLines.join('\n').trim(),
             startMs: timeToMs(startTime),
             endMs: timeToMs(endTime),
           });
@@ -268,6 +276,16 @@ export function mergeSubtitles(
 
   const content = format === 'vtt' ? convertToVTT(finalEntries) : convertToSRT(finalEntries);
   return { entries: finalEntries, content };
+}
+
+export function entriesToPlainSRT(
+  entries: { startTime: string; endTime: string; text: string }[]
+): string {
+  return (
+    entries
+      .map((item, idx) => `${idx + 1}\n${item.startTime} --> ${item.endTime}\n${item.text}`)
+      .join('\n\n') + '\n'
+  );
 }
 
 /**

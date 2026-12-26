@@ -1,11 +1,3 @@
-/**
- * LanguageFontSizeControls Component
- * Allows customization of font size for primary and secondary language subtitles
- */
-
-import { Slider } from '@/components/ui/slider';
-import { Card } from '@/components/ui/card';
-
 interface LanguageFontSizeControlsProps {
   primaryFontSize: number;
   secondaryFontSize: number;
@@ -28,106 +20,84 @@ export default function LanguageFontSizeControls({
   onSecondaryColorChange,
 }: LanguageFontSizeControlsProps) {
   return (
-    <Card className="p-6 space-y-6 bg-card border border-border rounded-lg">
-      <div>
-        <h3 className="text-lg font-semibold text-foreground mb-4">
-          Language Styles
-        </h3>
-        <p className="text-sm text-muted-foreground mb-6">
-          Customize font size and color for each language to make subtitles perfectly balanced
-        </p>
-      </div>
-
-      {/* Primary Language */}
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <label className="text-sm font-medium text-foreground">
-            First Language (Primary)
-          </label>
-          <div className="flex items-center gap-3">
-            <div className="relative w-8 h-8 rounded border border-border overflow-hidden">
-              <input 
-                type="color" 
-                value={primaryColor} 
-                onChange={(e) => onPrimaryColorChange(e.target.value)}
-                className="absolute -inset-2 w-12 h-12 cursor-pointer"
-              />
-            </div>
-            <span className="text-sm font-semibold text-accent bg-accent/10 px-3 py-1 rounded">
-              {primaryFontSize}px
-            </span>
+    <div className="space-y-3">
+      <fieldset className="w2k-group space-y-2">
+        <legend>Primary (Top)</legend>
+        <div className="flex items-center justify-between gap-2 text-[11px]">
+          <label htmlFor="pSize">Size: <b>{primaryFontSize}px</b></label>
+          <div className="flex items-center gap-1.5">
+            <span>Color:</span>
+            <input
+              type="color"
+              value={primaryColor}
+              onChange={(e) => onPrimaryColorChange(e.target.value)}
+              className="w-7 h-5 border border-[#808080] bg-white p-0 cursor-pointer"
+            />
           </div>
         </div>
-        <Slider
-          value={[primaryFontSize]}
-          onValueChange={(value) => onPrimaryFontSizeChange(value[0])}
+        <input
+          id="pSize"
+          type="range"
           min={12}
           max={64}
           step={1}
-          className="w-full"
+          value={primaryFontSize}
+          onChange={(e) => onPrimaryFontSizeChange(Number(e.target.value))}
+          className="w2k-range"
         />
-      </div>
+      </fieldset>
 
-      {/* Secondary Language */}
-      <div className="space-y-4">
-        <div className="flex items-center justify-between">
-          <label className="text-sm font-medium text-foreground">
-            Second Language (Secondary)
-          </label>
-          <div className="flex items-center gap-3">
-            <div className="relative w-8 h-8 rounded border border-border overflow-hidden">
-              <input 
-                type="color" 
-                value={secondaryColor} 
-                onChange={(e) => onSecondaryColorChange(e.target.value)}
-                className="absolute -inset-2 w-12 h-12 cursor-pointer"
-              />
-            </div>
-            <span className="text-sm font-semibold text-accent bg-accent/10 px-3 py-1 rounded">
-              {secondaryFontSize}px
-            </span>
+      <fieldset className="w2k-group space-y-2">
+        <legend>Secondary (Bottom)</legend>
+        <div className="flex items-center justify-between gap-2 text-[11px]">
+          <label htmlFor="sSize">Size: <b>{secondaryFontSize}px</b></label>
+          <div className="flex items-center gap-1.5">
+            <span>Color:</span>
+            <input
+              type="color"
+              value={secondaryColor}
+              onChange={(e) => onSecondaryColorChange(e.target.value)}
+              className="w-7 h-5 border border-[#808080] bg-white p-0 cursor-pointer"
+            />
           </div>
         </div>
-        <Slider
-          value={[secondaryFontSize]}
-          onValueChange={(value) => onSecondaryFontSizeChange(value[0])}
+        <input
+          id="sSize"
+          type="range"
           min={8}
           max={48}
           step={1}
-          className="w-full"
+          value={secondaryFontSize}
+          onChange={(e) => onSecondaryFontSizeChange(Number(e.target.value))}
+          className="w2k-range"
         />
-      </div>
+      </fieldset>
 
-      {/* Preview */}
-      <div className="mt-6 pt-6 border-t border-border space-y-3">
-        <p className="text-xs font-semibold text-muted-foreground uppercase">Preview</p>
-        <div className="bg-black rounded-lg p-6 space-y-2 flex flex-col items-center">
-          <p
-            className="text-center"
+      <fieldset className="w2k-group">
+        <legend>Preview</legend>
+        <div className="w2k-sunken bg-black p-3 text-center">
+          <div
             style={{
-              fontSize: `${primaryFontSize}px`,
+              fontSize: `${Math.min(primaryFontSize, 26)}px`,
               color: primaryColor,
-              lineHeight: 1.4,
               fontWeight: 700,
-              textShadow: '0 1px 3px rgba(0,0,0,0.8)',
+              lineHeight: 1.25,
             }}
           >
-            L'essential est invisible cho các mắt.
-          </p>
-          <p
-            className="text-center"
+            What is essential is invisible.
+          </div>
+          <div
             style={{
-              fontSize: `${secondaryFontSize}px`,
+              fontSize: `${Math.min(secondaryFontSize, 20)}px`,
               color: secondaryColor,
-              lineHeight: 1.4,
-              fontWeight: 500,
-              textShadow: '0 1px 3px rgba(0,0,0,0.8)',
+              lineHeight: 1.25,
+              marginTop: 4,
             }}
           >
-            Cái cốt lõi thì không thể nhìn thấy bằng mắt thường.
-          </p>
+            Dieu cot loi thi vo hinh.
+          </div>
         </div>
-      </div>
-    </Card>
+      </fieldset>
+    </div>
   );
 }
